@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Interactive Customer Segmentation Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-glow"></div>
+                <span class="logo-text">AURA</span>
+                <span class="logo-sub">ANALYTICS</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a href="#marketing" class="nav-item" id="nav-marketing">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    Targeted Campaigns
+                </a >
+                <a href="#tutorial" class="nav-item" id="nav-tutorial">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    Clustering Academy
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>Python Pipeline</p>
+                <div class="status-indicator">
+                    <span class="status-dot green"></span>
+                    <span class="status-label">Scripts Ready</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1>Customer Segmentation Hub</h1>
+                    <p class="header-subtitle">Analyze behavior, optimize profiles, and draft targeted insights using AI clustering</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-generate-data">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        Regenerate Dataset
+                    </button>
+                    <button class="btn btn-primary" id="btn-run-clustering">
+                        Run K-Means
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="sec-dashboard" class="content-section active">
+                <!-- Top KPI Ribbon -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Total Sample Size</span>
+                            <div class="kpi-icon blue">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-val" id="val-total-customers">1,000</div>
+                        <div class="kpi-footer">
+                            <span class="trend positive">Synthetic Base</span>
+                            <span>Standard demographics</span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Active Segments (K)</span>
+                            <div class="kpi-icon purple">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-val" id="val-active-clusters">5</div>
+                        <div class="kpi-footer">
+                            <span>Adjustable via config</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Silhouette Quality Score</span>
+                            <div class="kpi-icon green">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-val" id="val-silhouette-score">0.584</div>
+                        <div class="kpi-footer">
+                            <span class="trend positive" id="val-sil-evaluation">Good separation</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Average Annual Spend</span>
+                            <div class="kpi-icon yellow">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-val" id="val-average-monetary">$1,142</div>
+                        <div class="kpi-footer">
+                            <span>Per customer / year</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Left: Control & Chart Arena -->
+                    <div class="left-arena">
+                        <!-- Configuration Panel -->
+                        <div class="panel config-panel">
+                            <h2 class="panel-title">Clustering Hyperparameters</h2>
+                            <div class="config-grid">
+                                <div class="config-group">
+                                    <label for="select-k">Number of Clusters (K)</label>
+                                    <div class="range-container">
+                                        <input type="range" id="select-k" min="2" max="8" value="5" step="1">
+                                        <span class="range-val" id="select-k-val">5</span>
+                                    </div>
+                                </div>
+                                <div class="config-group">
+                                    <label>Clustering Variables</label>
+                                    <div class="checkbox-grid">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" checked disabled value="Age">
+                                            <span class="chk-mark"></span> Age
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" checked disabled value="Annual_Income">
+                                            <span class="chk-mark"></span> Income
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" id="chk-spend" checked value="Spending_Score">
+                                            <span class="chk-mark"></span> Spend Score
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" id="chk-freq" checked value="Purchase_Frequency">
+                                            <span class="chk-mark"></span> Frequency
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" id="chk-monetary" checked value="Monetary_Value">
+                                            <span class="chk-mark"></span> Monetary Val
+                                        </label>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" id="chk-recency" checked value="Recency">
+                                            <span class="chk-mark"></span> Recency
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scatter Arena -->
+                        <div class="panel scatter-panel">
+                            <div class="scatter-header">
+                                <h2 class="panel-title">Segment Mapping Space (PCA projection)</h2>
+                                <div class="toggle-container">
+                                    <button class="toggle-btn active" id="toggle-pca">2D PCA</button>
+                                    <button class="toggle-btn" id="toggle-features">Income vs Spending</button>
+                                </div>
+                            </div>
+                            <div class="canvas-container">
+                                <canvas id="scatter-canvas"></canvas>
+                                <div class="scatter-tooltip" id="scatter-tooltip"></div>
+                            </div>
+                            <div class="scatter-legend" id="scatter-legend">
+                                <!-- Legend items injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic Segment Profiler -->
+                    <div class="right-arena">
+                        <div class="panel segment-profiler">
+                            <div class="profiler-header">
+                                <h2 class="panel-title">Active Segment Profiler</h2>
+                                <select id="select-active-segment" class="dropdown-select">
+                                    <!-- Options injected dynamically -->
+                                </select>
+                            </div>
+                            
+                            <div id="segment-profile-details">
+                                <div class="segment-meta">
+                                    <h3 class="segment-name" id="seg-name">VIP / Elite Spenders</h3>
+                                    <span class="segment-badge" id="seg-badge">Cluster 0 (15%)</span>
+                                    <p class="segment-desc" id="seg-desc">High-income, high-spending power users. Very active and purchase premium items.</p>
+                                </div>
+
+                                <div class="profile-metrics-grid">
+                                    <div class="metric-row">
+                                        <span class="metric-label">Avg. Age</span>
+                                        <span class="metric-value" id="seg-age">40.2 yrs</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Avg. Annual Income</span>
+                                        <span class="metric-value" id="seg-income">$125,400</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Spending Score</span>
+                                        <span class="metric-value" id="seg-spend">86.5 / 100</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Frequency (Yr)</span>
+                                        <span class="metric-value" id="seg-freq">32.4 orders</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Monetary (Yr)</span>
+                                        <span class="metric-value" id="seg-monetary">$7,850</span>
+                                    </div>
+                                    <div class="metric-row">
+                                        <span class="metric-label">Recency (Days)</span>
+                                        <span class="metric-value" id="seg-recency">11 days ago</span>
+                                    </div>
+                                </div>
+
+                                <div class="segment-subcharts">
+                                    <div class="subchart-container">
+                                        <h4>Category Affinity</h4>
+                                        <canvas id="category-bar-canvas" class="mini-canvas"></canvas>
+                                    </div>
+                                    <div class="subchart-container">
+                                        <h4>Demographic Comparison</h4>
+                                        <canvas id="radar-canvas" class="mini-canvas"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marketing Campaigns Section -->
+            <section id="sec-marketing" class="content-section">
+                <div class="campaign-container">
+                    <header class="section-header">
+                        <h2>Targeted Campaigns & Marketing Strategies</h2>
+                        <p>Leverage behavioral clustering to optimize customer engagement, increase retention, and boost conversion rates.</p>
+                    </header>
+
+                    <div class="marketing-grid" id="marketing-cards-container">
+                        <!-- Cards dynamically generated in app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tutorial Section -->
+            <section id="sec-tutorial" class="content-section">
+                <div class="tutorial-container">
+                    <header class="section-header">
+                        <h2>Clustering Academy</h2>
+                        <p>Learn the mathematics and practical data science workflows behind customer segmentation.</p>
+                    </header>
+
+                    <div class="academy-grid">
+                        <div class="academy-main">
+                            <article class="academy-article">
+                                <h3>1. Understanding K-Means Clustering</h3>
+                                <p>K-Means is an unsupervised machine learning algorithm designed to partition $N$ observations into $K$ clusters. Each observation belongs to the cluster with the nearest mean (centroid), serving as a prototype of the cluster.</p>
+                                <p>The mathematical objective is to minimize the <strong>Within-Cluster Sum of Squares (WCSS)</strong>, also known as Inertia:</p>
+                                <div class="math-block">
+                                    \[J = \sum_{j=1}^{K} \sum_{i \in S_j} \|x_i - \mu_j\|^2\]
+                                </div>
+                                <p>Where $S_j$ is the set of points in cluster $j$, and $\mu_j$ is the centroid of $S_j$.</p>
+                                
+                                <h4>How the Algorithm Works:</h4>
+                                <ol>
+                                    <li><strong>Initialization:</strong> Pick $K$ random starting centroids (we use K-Means++ initialization to prevent poor local minima).</li>
+                                    <li><strong>Assignment:</strong> Assign each data point to its closest centroid.</li>
+                                    <li><strong>Update:</strong> Recompute the centroids by taking the average of all data points in each cluster.</li>
+                                    <li><strong>Convergence:</strong> Repeat steps 2 and 3 until centroids stop shifting or max iterations are reached.</li>
+                                </ol>
+                            </article>
+
+                            <article class="academy-article">
+                                <h3>2. Feature Scaling (Standardization)</h3>
+                                <p>K-Means uses Euclidean distance to calculate similarity. If one feature has a scale of $10,000$ to $150,000$ (like <strong>Annual Income</strong>) and another ranges from $1$ to $5$ (like <strong>Satisfaction Score</strong>), the distance calculations will be completely dominated by the Income feature.</p>
+                                <p>To solve this, we apply <strong>Z-Score Standardization</strong>:</p>
+                                <div class="math-block">
+                                    \[z = \frac{x - \mu}{\sigma}\]
+                                </div>
+                                <p>Where $\mu$ is the mean and $\sigma$ is the standard deviation. This scales all features to have a mean of $0$ and a standard deviation of $1$.</p>
+                            </article>
+
+                            <article class="academy-article">
+                                <h3>3. Dimensionality Reduction (PCA)</h3>
+                                <p>Our dataset contains 6 dimensions (Age, Income, Spend, Frequency, Monetary, Recency). We cannot visualize 6-dimensional space on a 2D screen. <strong>Principal Component Analysis (PCA)</strong> is a linear transformation that finds the orthogonal directions of maximum variance in the scaled data.</p>
+                                <ul>
+                                    <li><strong>Principal Component 1 (PC1):</strong> The axis capturing the maximum variance in the dataset.</li>
+                                    <li><strong>Principal Component 2 (PC2):</strong> The axis perpendicular to PC1 capturing the next highest variance.</li>
+                                </ul>
+                                <p>By plotting PC1 against PC2, we project the 6D space onto a 2D plane while retaining the maximum possible information (variance).</p>
+                            </article>
+                        </div>
+
+                        <div class="academy-sidebar">
+                            <div class="code-box">
+                                <div class="code-box-header">
+                                    <span>python/segmentation.py</span>
+                                </div>
+                                <pre><code><span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">from</span> sklearn.preprocessing <span class="python-keyword">import</span> StandardScaler
+<span class="python-keyword">from</span> sklearn.cluster <span class="python-keyword">import</span> KMeans
+<span class="python-keyword">from</span> sklearn.decomposition <span class="python-keyword">import</span> PCA
+
+<span class="python-comment"># Load dataset</span>
+df = pd.read_csv(<span class="python-str">"data/customer_data.csv"</span>)
+
+<span class="python-comment"># Select and standardise features</span>
+features = [<span class="python-str">"Age"</span>, <span class="python-str">"Annual_Income"</span>, <span class="python-str">"Spending_Score"</span>, 
+            <span class="python-str">"Purchase_Frequency"</span>, <span class="python-str">"Monetary_Value"</span>, <span class="python-str">"Recency"</span>]
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(df[features])
+
+<span class="python-comment"># Fit K-Means</span>
+kmeans = KMeans(n_clusters=<span class="python-num">5</span>, random_state=<span class="python-num">42</span>)
+df[<span class="python-str">"Cluster"</span>] = kmeans.fit_predict(X_scaled)
+
+<span class="python-comment"># Reduce dimensions for visualization</span>
+pca = PCA(n_components=<span class="python-num">2</span>)
+X_pca = pca.fit_transform(X_scaled)
+df[<span class="python-str">"PCA_X"</span>] = X_pca[:, <span class="python-num">0</span>]
+df[<span class="python-str">"PCA_Y"</span>] = X_pca[:, <span class="python-num">1</span>]</code></pre>
+                            </div>
+
+                            <div class="panel math-stats-panel">
+                                <h3>Evaluating Clusters</h3>
+                                <p><strong>Inertia:</strong> Sum of squared distances of samples to their closest cluster center. Lower is tighter, but decreases monotonically as $K$ increases.</p>
+                                <p><strong>Silhouette Coefficient:</strong> Measures how similar an object is to its own cluster compared to other clusters. Value ranges from $-1$ to $+1$:</p>
+                                <ul>
+                                    <li><strong>+1:</strong> Perfect cluster separation</li>
+                                    <li><strong>0:</strong> Overlapping clusters</li>
+                                    <li><strong>-1:</strong> Incorrectly clustered samples</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MathJax for rendering LaTeX math formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es/tex-mml-chtml.js"></script>
+    <!-- Core Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
